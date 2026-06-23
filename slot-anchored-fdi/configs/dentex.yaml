@@ -1,0 +1,21 @@
+# Config สำหรับชุดข้อมูล DENTEX (COCO-style, มี quadrant + enumeration)
+# ปรับ path ให้ตรงกับเครื่องคุณ
+data:
+  root: data/dentex
+  train_ann: annotations/train_quadrant_enumeration.json
+  val_ann: annotations/val_quadrant_enumeration.json
+  image_dir: xrays
+  image_size: 1024
+  num_workers: 4
+  fdi_field: fdi
+  quadrant_field: quadrant
+  enumeration_field: enumeration
+
+train:
+  output_dir: outputs/dentex
+  epochs: 50
+  batch_size: 1
+  grad_accum_steps: 8
+  amp: true
+  grad_checkpointing: true
+  device: cuda

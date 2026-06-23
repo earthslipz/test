@@ -1,0 +1,46 @@
+# Config เริ่มต้น — ปรับให้รันได้บน RTX 2080 Ti (11 GB)
+model:
+  backbone: resnet50
+  pretrained_backbone: true
+  hidden_dim: 256
+  num_feature_levels: 4
+  nheads: 8
+  dec_layers: 6
+  dim_feedforward: 1024
+  dropout: 0.1
+  dec_n_points: 4
+  num_slots: 32          # 32 ฟัน FDI — อย่าเปลี่ยน
+  with_box_refine: true
+  masks: false           # เปิดเมื่อต้องการ instance segmentation
+  use_slot_gate: true
+
+loss:
+  presence_weight: 1.0
+  bbox_weight: 5.0
+  giou_weight: 2.0
+  calibration_weight: 0.5
+  presence_class_weights: [1.0, 1.0, 1.0]
+  uncertain_band: 0.15
+
+data:
+  root: data/dentex
+  train_ann: annotations/train.json
+  val_ann: annotations/val.json
+  image_dir: images
+  image_size: 1024
+  num_workers: 4
+
+train:
+  output_dir: outputs
+  epochs: 50
+  batch_size: 1
+  grad_accum_steps: 8
+  lr: 0.0002
+  lr_backbone: 0.00002
+  weight_decay: 0.0001
+  clip_max_norm: 0.1
+  amp: true
+  grad_checkpointing: true
+  lr_drop: 40
+  seed: 42
+  device: cuda

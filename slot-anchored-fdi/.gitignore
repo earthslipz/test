@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# venv
+.venv/
+venv/
+env/
+
+# IDE (PyCharm)
+.idea/
+*.iml
+
+# outputs / data / checkpoints
+outputs/
+data/
+*.pth
+*.ckpt
+*.log
+
+# misc
+.DS_Store
